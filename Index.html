@@ -1,132 +1,138 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Gestión de Estudiantes</title>
   <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Iconos Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 </head>
-<body class="bg-white">
+<body class="bg-light">
 
-  <div class="container my-4">
-    <h1 class="text-center text-primary mb-4">Gestión de Estudiantes</h1>
+  <div class="container py-4">
+    <h1 class="mb-4 text-center text-primary">Gestión de Estudiantes</h1>
 
     <!-- Formulario -->
-    <div class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h4 class="card-title text-success mb-3">Registrar / Editar Estudiante</h4>
-        <form id="estudianteForm" class="row g-3">
-          <input type="hidden" id="estudianteId">
-          <div class="col-md-6">
-            <label class="form-label">Nombre:</label>
-            <input type="text" id="nombre" class="form-control" required>
-          </div>
-          <div class="col-md-2">
-            <label class="form-label">Edad:</label>
-            <input type="number" id="edad" class="form-control" required>
-          </div>
-          <div class="col-md-4">
-            <label class="form-label">Matrícula:</label>
-            <input type="text" id="matricula" class="form-control" required>
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Nombre del Padre:</label>
-            <input type="text" id="padre" class="form-control">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Teléfono del Padre:</label>
-            <input type="text" id="telefonoPadre" class="form-control">
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Nombre de la Madre:</label>
-            <input type="text" id="madre" class="form-control">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Teléfono de la Madre:</label>
-            <input type="text" id="telefonoMadre" class="form-control">
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Domicilio:</label>
-            <input type="text" id="domicilio" class="form-control">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Curso:</label>
-            <input type="text" id="curso" class="form-control">
-          </div>
-
-          <div class="col-12">
-            <label class="form-label">Necesidades:</label>
-            <textarea id="necesidades" class="form-control" rows="2"></textarea>
-          </div>
-          <div class="col-12">
-            <label class="form-label">Intervenciones:</label>
-            <textarea id="intervenciones" class="form-control" rows="2"></textarea>
-          </div>
-          <div class="col-12">
-            <label class="form-label">Resultados:</label>
-            <textarea id="resultados" class="form-control" rows="2"></textarea>
-          </div>
-
-          <div class="col-12 text-end">
-            <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Guardar</button>
-          </div>
-        </form>
+    <form id="estudianteForm" class="card p-3 mb-4 shadow-sm">
+      <input type="hidden" id="estudianteId">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Nombre</label>
+          <input type="text" id="nombre" class="form-control" required>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Edad</label>
+          <input type="number" id="edad" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Matrícula</label>
+          <input type="text" id="matricula" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Padre</label>
+          <input type="text" id="padre" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Teléfono Padre</label>
+          <input type="text" id="telefonoPadre" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Madre</label>
+          <input type="text" id="madre" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Teléfono Madre</label>
+          <input type="text" id="telefonoMadre" class="form-control">
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Domicilio</label>
+          <input type="text" id="domicilio" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Curso</label>
+          <input type="text" id="curso" class="form-control">
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Necesidades</label>
+          <textarea id="necesidades" class="form-control"></textarea>
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Intervenciones</label>
+          <textarea id="intervenciones" class="form-control"></textarea>
+        </div>
+        <div class="col-md-12">
+          <label class="form-label">Resultados</label>
+          <textarea id="resultados" class="form-control"></textarea>
+        </div>
       </div>
-    </div>
+      <button type="submit" class="btn btn-success mt-3">Guardar</button>
+    </form>
 
-    <!-- Filtros -->
-    <div class="card mb-4 shadow-sm">
-      <div class="card-body">
-        <h5 class="text-primary mb-3">Buscar y Filtrar</h5>
-        <div class="row g-2 align-items-center">
-          <div class="col-md-4">
-            <input type="text" id="buscador" class="form-control" placeholder="Buscar por nombre...">
-          </div>
-          <div class="col-md-3">
-            <input type="number" id="filtroEdad" class="form-control" placeholder="Filtrar por edad">
-          </div>
-          <div class="col-md-3">
-            <input type="text" id="filtroCurso" class="form-control" placeholder="Filtrar por curso">
-          </div>
-          <div class="col-md-2 d-flex gap-2">
-            <button onclick="aplicarFiltros()" class="btn btn-primary flex-fill"><i class="bi bi-search"></i> Filtrar</button>
-            <button onclick="limpiarFiltros()" class="btn btn-secondary flex-fill"><i class="bi bi-x-circle"></i> Limpiar</button>
-          </div>
+    <!-- Buscador y Filtros -->
+    <div class="card p-3 mb-4 shadow-sm">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <input type="text" id="buscador" class="form-control" placeholder="Buscar por nombre">
+        </div>
+        <div class="col-md-3">
+          <input type="number" id="filtroEdad" class="form-control" placeholder="Filtrar por edad">
+        </div>
+        <div class="col-md-3">
+          <input type="text" id="filtroCurso" class="form-control" placeholder="Filtrar por curso">
+        </div>
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-primary" onclick="aplicarFiltros()">Filtrar</button>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-secondary" onclick="limpiarFiltros()">Limpiar</button>
         </div>
       </div>
     </div>
 
     <!-- Tabla -->
     <div class="card shadow-sm">
-      <div class="card-body">
-        <h5 class="text-success mb-3">Lista de Estudiantes</h5>
-        <div class="table-responsive">
-          <table class="table table-bordered table-striped table-hover align-middle text-center">
-            <thead class="table-primary">
-              <tr>
-                <th>Nombre</th>
-                <th>Edad</th>
-                <th>Matrícula</th>
-                <th>Curso</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="tablaEstudiantes"></tbody>
-          </table>
+      <div class="table-responsive">
+        <table class="table table-hover table-striped mb-0">
+          <thead class="table-primary">
+            <tr>
+              <th>Nombre</th>
+              <th>Edad</th>
+              <th>Matrícula</th>
+              <th>Curso</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaEstudiantes"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ver Estudiante -->
+  <div class="modal fade" id="modalVer" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Detalles del Estudiante</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalVerBody">
+          <!-- Aquí se insertan los datos dinámicamente -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- jsPDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Script -->
   <script src="script.js"></script>
 </body>
 </html>

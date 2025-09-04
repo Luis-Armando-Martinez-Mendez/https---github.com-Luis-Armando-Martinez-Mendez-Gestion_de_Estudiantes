@@ -47,6 +47,9 @@ function mostrarEstudiantes(filtrados = null) {
       <td>${est.matricula}</td>
       <td>${est.curso}</td>
       <td>
+        <button class="btn btn-info btn-sm me-1" onclick="verEstudiante(${est.id})">
+          <i class="bi bi-eye-fill"></i>
+        </button>
         <button class="btn btn-success btn-sm me-1" onclick="editarEstudiante(${est.id})">
           <i class="bi bi-pencil-fill"></i>
         </button>
@@ -60,6 +63,29 @@ function mostrarEstudiantes(filtrados = null) {
     `;
     tabla.appendChild(row);
   });
+}
+
+function verEstudiante(id) {
+  let estudiantes = JSON.parse(localStorage.getItem("estudiantes")) || [];
+  const est = estudiantes.find((e) => e.id === id);
+  if (!est) return;
+
+  const contenido = `
+    <p><strong>Nombre:</strong> ${est.nombre}</p>
+    <p><strong>Edad:</strong> ${est.edad}</p>
+    <p><strong>Matrícula:</strong> ${est.matricula}</p>
+    <p><strong>Curso:</strong> ${est.curso}</p>
+    <p><strong>Padre:</strong> ${est.padre} - <strong>Tel:</strong> ${est.telefonoPadre}</p>
+    <p><strong>Madre:</strong> ${est.madre} - <strong>Tel:</strong> ${est.telefonoMadre}</p>
+    <p><strong>Domicilio:</strong> ${est.domicilio}</p>
+    <p><strong>Necesidades:</strong> ${est.necesidades || "-"}</p>
+    <p><strong>Intervenciones:</strong> ${est.intervenciones || "-"}</p>
+    <p><strong>Resultados:</strong> ${est.resultados || "-"}</p>
+  `;
+
+  document.getElementById("modalVerBody").innerHTML = contenido;
+  const modal = new bootstrap.Modal(document.getElementById("modalVer"));
+  modal.show();
 }
 
 function editarEstudiante(id) {
@@ -151,3 +177,4 @@ async function exportarPDF(id) {
 }
 
 mostrarEstudiantes();
+
